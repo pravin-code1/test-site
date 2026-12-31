@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneOps — AI Cost Management</title>
+<meta name="description" content="OneOps AI Cost Management gives enterprises one platform for AI spend management — track AI costs across multiple providers, monitor usage with real-time AI usage analytics, get full AI cost visibility, and enforce AI budget management before costs escalate.">
+<meta property="og:title" content="OneOps — AI Cost Management">
+<meta property="og:description" content="Track AI costs across multiple providers, monitor usage, and enforce budgets from one AI cost management platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F6F7FB;
+    --ink:#161C2D;
+    --ink-dim:#5B6472;
+    --line:#E4E7EE;
+    --primary:#2A45E8;
+    --primary-dark:#1E33B8;
+    --accent-teal:#0EA5A0;
+    --accent-amber:#E8A33D;
+    --accent-red:#E14F4F;
+    --radius:14px;
+    --shadow: 0 20px 50px -24px rgba(22,28,45,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Sora',sans-serif; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--primary); display:flex; align-items:center; gap:8px; font-weight:600;
+  }
+  .eyebrow::before{content:''; width:14px; height:2px; background:var(--primary); border-radius:2px;}
+
+  /* NAV */
+  nav{border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,0.92); backdrop-filter: blur(8px); z-index:50;}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .logo{font-family:'Sora',sans-serif; font-weight:700; font-size:19px;}
+  .logo span{color:var(--primary);}
+  .navlinks{display:flex; gap:34px; font-size:14px; color:var(--ink-dim); font-weight:500;}
+  .navlinks a:hover{color:var(--ink);}
+  .navcta{display:flex; gap:12px; align-items:center;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:12px 22px; border-radius:8px; font-size:14px; font-weight:600;
+    text-decoration:none; border:1px solid transparent; cursor:pointer; transition:.15s ease;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:#fff;}
+  .btn-ghost:hover{border-color:#c7cbd6;}
+  .btn-sm{padding:9px 16px; font-size:13px;}
+
+  /* HERO */
+  .hero{padding:80px 0 0; background: linear-gradient(180deg, #F2F4FC 0%, #FFFFFF 65%); border-bottom:1px solid var(--line); overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1fr 0.95fr; gap:56px; align-items:center;}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line);
+    border-radius:999px; padding:7px 16px; font-size:12.5px; color:var(--ink-dim); margin-bottom:24px; font-weight:500;
+  }
+  .pill .dot{width:6px; height:6px; border-radius:50%; background:var(--accent-teal);}
+  .hero h1{font-size:50px; line-height:1.1; font-weight:700; margin-bottom:20px; color:var(--ink);}
+  .hero p.sub{font-size:17.5px; color:var(--ink-dim); max-width:520px; margin-bottom:30px;}
+  .hero-cta{display:flex; gap:12px; margin-bottom:40px;}
+
+  /* HERO DASHBOARD MOCK */
+  .dash{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .dash-top{display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--bg-alt);}
+  .dash-dots{display:flex; gap:6px;}
+  .dash-dots span{width:8px; height:8px; border-radius:50%; background:#D7DAE3;}
+  .dash-title{font-size:12px; color:var(--ink-dim); font-weight:600;}
+  .dash-body{padding:22px;}
+  .dash-total{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px;}
+  .dash-total .label{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.06em; font-weight:600;}
+  .dash-total .amt{font-family:'JetBrains Mono',monospace; font-size:30px; font-weight:600; color:var(--ink);}
+  .dash-total .delta{font-size:12px; color:var(--accent-red); font-family:'JetBrains Mono',monospace; font-weight:600;}
+  .dash-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line);}
+  .dash-row:first-of-type{border-top:none;}
+  .dash-swatch{width:9px; height:9px; border-radius:3px; flex-shrink:0;}
+  .dash-name{font-size:13px; color:var(--ink); flex:1;}
+  .dash-bar-track{width:120px; height:6px; background:var(--bg-alt); border-radius:3px; overflow:hidden;}
+  .dash-bar-fill{height:100%; border-radius:3px;}
+  .dash-val{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-dim); width:56px; text-align:right;}
+
+  /* TRUST ROW */
+  .trust-row{padding:26px 0 34px; border-top:1px solid var(--line); display:flex; align-items:center; gap:22px; flex-wrap:wrap; font-size:13px; color:var(--ink-dim);}
+  .trust-names{display:flex; gap:24px; flex-wrap:wrap; font-weight:600; color:var(--ink);}
+
+  /* STAT STRIP */
+  .stat-strip{border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); background:var(--bg-alt);}
+  .stat{padding:36px 32px; border-left:1px solid var(--line); text-align:left;}
+  .stat:first-child{border-left:none;}
+  .stat-num{font-family:'JetBrains Mono',monospace; font-size:36px; color:var(--primary); font-weight:700;}
+  .stat-label{font-size:14px; color:var(--ink-dim); margin-top:6px;}
+
+  /* SECTION */
+  .section{padding:88px 0; border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:34px; font-weight:700; margin-top:14px; line-height:1.25; color:var(--ink);}
+  .section-head p{color:var(--ink-dim); font-size:16px; margin-top:14px;}
+
+  /* PROBLEM CARDS */
+  .problem-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .problem-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px;}
+  .problem-card .num{font-family:'JetBrains Mono',monospace; color:var(--primary); font-size:13px; font-weight:600; margin-bottom:14px; display:block;}
+  .problem-card h3{font-size:17px; font-weight:600; margin-bottom:10px; color:var(--ink);}
+  .problem-card p{font-size:14.5px; color:var(--ink-dim);}
+
+  /* TABS (LogicMonitor-style feature showcase) */
+  .tabs-nav{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:44px; flex-wrap:wrap;}
+  .tab-btn{
+    background:none; border:none; color:var(--ink-dim); font-size:14px; font-weight:600;
+    padding:14px 20px; cursor:pointer; position:relative; font-family:'Inter',sans-serif;
+  }
+  .tab-btn.active{color:var(--primary);}
+  .tab-btn.active::after{content:''; position:absolute; bottom:-1px; left:20px; right:20px; height:2px; background:var(--primary); border-radius:2px;}
+  .tab-panel{display:none; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center;}
+  .tab-panel.active{display:grid;}
+  .tab-index{font-family:'JetBrains Mono',monospace; color:var(--primary); font-size:13px; font-weight:600; margin-bottom:14px; display:block;}
+  .tab-panel h3{font-size:26px; font-weight:700; margin-bottom:16px; color:var(--ink); line-height:1.28;}
+  .tab-panel p{color:var(--ink-dim); font-size:15.5px; margin-bottom:22px;}
+  .tab-panel ul{list-style:none;}
+  .tab-panel li{padding:11px 0 11px 24px; position:relative; color:var(--ink-dim); font-size:14.5px; border-top:1px solid var(--line);}
+  .tab-panel li:first-child{border-top:none;}
+  .tab-panel li::before{content:'✓'; position:absolute; left:0; color:var(--accent-teal); font-weight:700;}
+
+  .panel-visual{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; min-height:280px;}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink); border:1px solid var(--line); background:var(--bg-alt); padding:10px 15px; border-radius:8px; font-weight:500;}
+
+  .mock-alert{margin-top:16px; padding:12px 14px; border-radius:8px; background:#FDF1EE; border:1px solid #F5D3CB; font-family:'JetBrains Mono',monospace; font-size:12px; color:#B03A2E; display:flex; gap:8px; align-items:center;}
+
+  .budget-card{background:var(--bg-alt); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:14px;}
+  .budget-head{display:flex; justify-content:space-between; font-size:13px; margin-bottom:10px;}
+  .budget-head .name{color:var(--ink); font-weight:600;}
+  .budget-head .pct{font-family:'JetBrains Mono',monospace; color:var(--accent-amber); font-weight:600;}
+  .budget-track{height:8px; background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-bottom:8px;}
+  .budget-fill{height:100%; width:82%; background:var(--accent-amber); border-radius:4px;}
+  .budget-meta{font-size:12px; color:var(--ink-dim); font-family:'JetBrains Mono',monospace;}
+
+  .lever-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .lever{background:var(--bg-alt); border:1px solid var(--line); border-radius:10px; padding:16px 18px; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:10px; font-weight:500;}
+  .lever .idx{color:var(--primary); font-weight:700;}
+
+  /* CTA BAND */
+  .cta-band{padding:88px 0; text-align:center; background: linear-gradient(180deg, #F2F4FC 0%, #fff 100%); border-bottom:1px solid var(--line);}
+  .cta-band .eyebrow{justify-content:center;}
+  .cta-band h2{font-size:34px; font-weight:700; max-width:620px; margin:16px auto 16px; color:var(--ink);}
+  .cta-band p.sub{color:var(--ink-dim); max-width:500px; margin:0 auto 32px; font-size:16px;}
+  .cta-row{display:flex; gap:12px; justify-content:center; margin-bottom:36px;}
+  .badge-row{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-dim); padding-top:26px; border-top:1px solid var(--line); max-width:560px; margin:0 auto; font-weight:600;}
+
+  footer{padding:36px 0; text-align:center; color:var(--ink-dim); font-size:13px;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:34px;}
+    .stat-strip{grid-template-columns:1fr;}
+    .stat{border-left:none; border-top:1px solid var(--line);}
+    .stat:first-child{border-top:none;}
+    .problem-grid{grid-template-columns:1fr;}
+    .tab-panel{grid-template-columns:1fr;}
+    .lever-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .tabs-nav{overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">One<span>Ops</span></div>
+    <div class="navlinks">
+      <a href="#">Platform</a>
+      <a href="#">AI Cost Management</a>
+      <a href="#">Governance</a>
+      <a href="#">Pricing</a>
+    </div>
+    <div class="navcta">
+      <a class="btn btn-ghost btn-sm" href="#">See how it works</a>
+      <a class="btn btn-primary btn-sm" href="#">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><span class="dot"></span>Enterprise AI Operations · Cost Management</div>
+      <h1>Total control over total AI spend.</h1>
+      <p class="sub">OneOps gives enterprises one dashboard to track AI spend across every provider, catch budget overruns before they land on an invoice, and find the waste hiding inside your AI stack.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#">Book a Demo</a>
+        <a class="btn btn-ghost" href="#">See how it works</a>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-top">
+        <span class="dash-title">AI Spend — All Providers</span>
+        <span class="dash-dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="dash-body">
+        <div class="dash-total">
+          <div>
+            <div class="label">Month to date</div>
+            <div class="amt">$11,645</div>
+          </div>
+          <div class="delta">↑ 12% vs last month</div>
+        </div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#2A45E8;"></span><span class="dash-name">OpenAI</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:72%; background:#2A45E8;"></div></div><span class="dash-val">$4,120</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#E8A33D;"></span><span class="dash-name">Claude</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:58%; background:#E8A33D;"></div></div><span class="dash-val">$3,340</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#0EA5A0;"></span><span class="dash-name">Gemini</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:31%; background:#0EA5A0;"></div></div><span class="dash-val">$1,780</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#8E9BE0;"></span><span class="dash-name">Bedrock</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:24%; background:#8E9BE0;"></div></div><span class="dash-val">$1,340</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#E14F4F;"></span><span class="dash-name">Azure OpenAI</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:19%; background:#E14F4F;"></div></div><span class="dash-val">$1,105</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="trust-row">
+      <span>Trusted by teams tracking spend at —</span>
+      <span class="trust-names"><span>Acme Corp</span><span>Nexus AI</span><span>Meridian</span><span>Vortex Labs</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="stat-strip">
+  <div class="stat">
+    <div class="stat-num mono">7+</div>
+    <div class="stat-label">providers in one dashboard</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num mono">100%</div>
+    <div class="stat-label">spend attributed to team &amp; person</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num mono">0</div>
+    <div class="stat-label">invoices that surprise finance</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The problem</div>
+      <h2>Nobody's watching the AI bill until it's too big to ignore.</h2>
+      <p>Different teams use different AI tools, and each one has its own bill. No one adds it all up — until finance gets a surprise invoice and has to figure out where it came from.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="num mono">01</span>
+        <h3>No one owns the total</h3>
+        <p>Every team pays for its own AI tools separately. There's no single number anyone can point to.</p>
+      </div>
+      <div class="problem-card">
+        <span class="num mono">02</span>
+        <h3>Problems show up too late</h3>
+        <p>Most teams only find out they've overspent when the bill arrives, not before.</p>
+      </div>
+      <div class="problem-card">
+        <span class="num mono">03</span>
+        <h3>Waste is easy to miss</h3>
+        <p>Small things add up: a tool nobody's using anymore, or a task costing more than it needs to. Nobody notices until someone looks closely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What you can do with AI Cost Management</div>
+      <h2>Turn AI spend into an everyday practice, not a monthly surprise.</h2>
+      <p>Five capabilities, one platform — from first dashboard view to enforced budget.</p>
+    </div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="spend">AI Spend Management</button>
+      <button class="tab-btn" data-tab="usage">AI Usage Analytics</button>
+      <button class="tab-btn" data-tab="budget">AI Budget Management</button>
+      <button class="tab-btn" data-tab="optimize">Optimization</button>
+      <button class="tab-btn" data-tab="governance">Governance Foundation</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-spend">
+      <div>
+        <span class="tab-index mono">01</span>
+        <h3>Every provider, one dashboard.</h3>
+        <p>Connect the accounts you already use for full AI cost visibility, and stop reconciling invoices by hand at month-end. Track AI costs across multiple providers — by team, by application, by model, and by the individual key that ran up the bill.</p>
+        <ul>
+          <li>OpenAI, Claude, Gemini, Bedrock, Azure OpenAI, Groq, Mistral — one view</li>
+          <li>Real-time totals, no end-of-month reconciliation</li>
+          <li>Exportable reports for finance chargebacks</li>
+        </ul>
+      </div>
+      <div class="panel-visual">
+        <div class="dash-row" style="border-top:none;"><span class="dash-swatch" style="background:#2A45E8;"></span><span class="dash-name">OpenAI</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:72%; background:#2A45E8;"></div></div><span class="dash-val">$4,120</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#E8A33D;"></span><span class="dash-name">Claude</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:58%; background:#E8A33D;"></div></div><span class="dash-val">$3,340</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#0EA5A0;"></span><span class="dash-name">Gemini</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:31%; background:#0EA5A0;"></div></div><span class="dash-val">$1,780</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#8E9BE0;"></span><span class="dash-name">Bedrock</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:24%; background:#8E9BE0;"></div></div><span class="dash-val">$1,340</span></div>
+        <div class="dash-row"><span class="dash-swatch" style="background:#E14F4F;"></span><span class="dash-name">Azure OpenAI</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width:19%; background:#E14F4F;"></div></div><span class="dash-val">$1,105</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-usage">
+      <div>
+        <span class="tab-index mono">02</span>
+        <h3>Spend is a symptom. Usage is the cause.</h3>
+        <p>A dashboard tells you the number went up. OneOps tells you why — broken down to the dimension that actually explains it.</p>
+      </div>
+      <div class="panel-visual">
+        <div class="chip-row">
+          <span class="chip">Team</span>
+          <span class="chip">User</span>
+          <span class="chip">Application</span>
+          <span class="chip">API key</span>
+          <span class="chip">Provider</span>
+          <span class="chip">Model</span>
+          <span class="chip">Project</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-budget">
+      <div>
+        <span class="tab-index mono">03</span>
+        <h3>Set the ceiling before you hit it.</h3>
+        <p>Budget overruns are rarely dramatic — they're a slow drift nobody notices until the invoice arrives. Set thresholds by team, department, project, or provider.</p>
+        <ul>
+          <li>Soft or hard caps, per team or per person</li>
+          <li>Alerts at 50%, 75%, 90% — Slack and email</li>
+          <li>Forecasted overage, not just current total</li>
+        </ul>
+      </div>
+      <div class="panel-visual">
+        <div class="budget-card">
+          <div class="budget-head"><span class="name">Marketing · Claude budget</span><span class="pct">82% used</span></div>
+          <div class="budget-track"><div class="budget-fill"></div></div>
+          <div class="budget-meta">9 days left in cycle</div>
+        </div>
+        <div class="mock-alert">⚠ Projected to exceed budget in 6 days at current burn rate</div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-optimize">
+      <div>
+        <span class="tab-index mono">04</span>
+        <h3>Cutting cost isn't the same as cutting AI.</h3>
+        <p>The better move is to spend what you're already spending more precisely. OneOps surfaces where to start.</p>
+      </div>
+      <div class="panel-visual">
+        <div class="lever-grid">
+          <div class="lever"><span class="idx mono">→</span>Compare provider cost for the same task</div>
+          <div class="lever"><span class="idx mono">→</span>Find usage that isn't earning its keep</div>
+          <div class="lever"><span class="idx mono">→</span>Trim unnecessary token consumption</div>
+          <div class="lever"><span class="idx mono">→</span>Kill duplicate AI subscriptions</div>
+          <div class="lever" style="grid-column:1/-1;"><span class="idx mono">→</span>Rebalance workload across providers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-governance">
+      <div>
+        <span class="tab-index mono">05</span>
+        <h3>Cost control is one piece of AI governance.</h3>
+        <p>Tracking spend without controlling access just tells you who to blame after the fact. OneOps pairs cost intelligence with the governance layer enterprises already need.</p>
+      </div>
+      <div class="panel-visual">
+        <div class="chip-row">
+          <span class="chip">API key management</span>
+          <span class="chip">Access control</span>
+          <span class="chip">Audit logs</span>
+          <span class="chip">Policy enforcement</span>
+          <span class="chip">Usage analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="eyebrow">Get started</div>
+    <h2>Stop finding out about AI spend from the invoice.</h2>
+    <p class="sub">Connect your accounts and see your real spend breakdown in about ten minutes — no procurement cycle required to look at it.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Book a Demo</a>
+      <a class="btn btn-ghost" href="#">Start free trial — no card needed</a>
+    </div>
+    <div class="badge-row">
+      <span>SOC 2</span><span>GDPR</span><span>HIPAA</span><span>Encrypted</span><span>Uptime 99.9%</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  OneOps — AI Cost Management
+</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

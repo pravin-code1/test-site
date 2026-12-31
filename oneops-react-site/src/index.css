@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oneops-red: #C23B2E;
+  --color-oneops-red-deep: #A02820;
+  --color-oneops-rose: #D4857A;
+  --color-oneops-mauve: #7A5C6E;
+  --color-oneops-charcoal: #3A2E35;
+  --color-oneops-charcoal2: #2A2030;
+  --color-oneops-offwhite: #F7F2F0;
+  --color-oneops-blush: #EBD5D0;
+  --color-oneops-blush2: #F2E8E5;
+  --color-oneops-border: #E4DADD;
+  --color-oneops-text2: #6A5A60;
+  --color-oneops-text3: #A090A0;
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-oneops-offwhite);
+    color: var(--color-oneops-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .hero-bg-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .glass-panel {
+    background: rgba(30, 24, 32, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}

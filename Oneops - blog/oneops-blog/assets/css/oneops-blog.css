@@ -1,0 +1,886 @@
+/**
+ * OneOps Blog - Main Stylesheet
+ * All styles scoped to .oneops-blog-app to prevent bleed into/from the theme.
+ *
+ * @package OneOps_Blog
+ * @version 1.0.0
+ */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS (CSS Custom Properties)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app {
+    /* ── Brand palette ── */
+    --oob-bg:              #160E0B;
+    --oob-surface:         #221714;
+    --oob-surface-dark:    #2B1E19;
+    --oob-border:          rgba(245, 238, 230, 0.10);
+    --oob-border-subtle:   rgba(245, 238, 230, 0.12);
+    --oob-border-input:    rgba(245, 238, 230, 0.14);
+
+    /* ── Text ── */
+    --oob-text:            #F5EEE6;
+    --oob-text-muted:      #B8A99C;
+    --oob-text-dim:        #9A8C80;
+    --oob-text-faint:      #8A7C70;
+    --oob-text-subtle:     #7A6C60;
+
+    /* ── Accent (terracotta) ── */
+    --oob-accent:          #D2603F;
+    --oob-accent-dark:     #C1432A;
+    --oob-accent-glow:     rgba(210, 96, 63, 0.18);
+
+    /* ── Typography ── */
+    --oob-font-heading:    'Montserrat', sans-serif;
+    --oob-font-body:       'Outfit', sans-serif;
+
+    /* ── Radius ── */
+    --oob-radius:          14px;
+    --oob-radius-card:     12px;
+    --oob-radius-sm:       8px;
+    --oob-radius-btn:      7px;
+
+    /* ── Shadows ── */
+    --oob-shadow-card:     0 2px 8px rgba(0, 0, 0, 0.3);
+
+    /* ── Animation ── */
+    --oob-dur-fast:        150ms;
+    --oob-dur-normal:      250ms;
+    --oob-ease:            cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SCOPED RESET
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app *,
+.oneops-blog-app *::before,
+.oneops-blog-app *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app {
+    font-family: var(--oob-font-body);
+    color: var(--oob-text);
+    background: var(--oob-bg);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BOXED CONTAINER
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 40px 56px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: 0.5px solid var(--oob-border-subtle);
+}
+
+.oneops-blog-app .oob-nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+}
+
+.oneops-blog-app .oob-nav__logo-text {
+    color: var(--oob-text);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+.oneops-blog-app .oob-nav__logo-accent {
+    color: var(--oob-accent);
+}
+
+.oneops-blog-app .oob-nav__links {
+    display: flex;
+    align-items: center;
+}
+
+.oneops-blog-app .oob-nav__link--active {
+    color: var(--oob-text);
+    border-bottom: 1.5px solid var(--oob-accent);
+    padding-bottom: 3px;
+}
+
+.oneops-blog-app .oob-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.oneops-blog-app .oob-nav__cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.oneops-blog-app .oob-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 13px;
+    list-style: none;
+}
+
+.oneops-blog-app .oob-nav__list li a {
+    color: var(--oob-text-muted);
+    text-decoration: none;
+    transition: color var(--oob-dur-fast) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-nav__list li a:hover {
+    color: var(--oob-text);
+}
+
+/* CTA buttons (used in nav and elsewhere) */
+.oneops-blog-app .oob-btn {
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity var(--oob-dur-fast) var(--oob-ease);
+    cursor: pointer;
+    line-height: 1.4;
+    display: inline-block;
+}
+
+.oneops-blog-app .oob-btn:hover {
+    opacity: 0.85;
+}
+
+.oneops-blog-app .oob-btn--outline {
+    color: var(--oob-text);
+    border: 0.5px solid rgba(245, 238, 230, 0.25);
+    background: transparent;
+}
+
+.oneops-blog-app .oob-btn--accent {
+    color: #fff;
+    background: var(--oob-accent-dark);
+    border: none;
+    font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-hero {
+    padding: 60px 20px;
+    text-align: center;
+    background: radial-gradient(ellipse at center bottom, rgba(208, 56, 41, 0.18) 0%, transparent 60%);
+}
+
+.oneops-blog-app .oob-hero__eyebrow {
+    display: block;
+    color: #D03829;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.oneops-blog-app .oob-hero__title {
+    font-family: var(--oob-font-heading);
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 1.1;
+    color: var(--oob-text);
+    margin: 0 auto 16px;
+}
+
+.oneops-blog-app .oob-hero__highlight {
+    color: #D03829;
+}
+
+.oneops-blog-app .oob-hero__subtitle {
+    font-size: 15px;
+    color: var(--oob-text-muted);
+    max-width: 560px;
+    line-height: 1.6;
+    margin: 0 auto 28px;
+}
+
+.oneops-blog-app .oob-hero__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 380px;
+    margin: 0 auto;
+    background: var(--oob-surface);
+    border: 0.5px solid var(--oob-border-input);
+    border-radius: var(--oob-radius-sm);
+    padding: 10px 14px;
+    transition: border-color var(--oob-dur-fast) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-hero__search:focus-within {
+    border-color: #D03829;
+}
+
+.oneops-blog-app .oob-hero__search-icon {
+    color: var(--oob-text-faint);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.oneops-blog-app .oob-hero__search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--oob-text);
+    font-size: 13px;
+    font-family: var(--oob-font-body);
+    width: 100%;
+}
+
+.oneops-blog-app .oob-hero__search-input::placeholder {
+    color: var(--oob-text-subtle);
+}
+
+.oneops-blog-app .oob-hero__search-clear {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--oob-text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.oneops-blog-app .oob-hero__search-clear--visible {
+    display: block;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   FEATURED POST
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+    background: var(--oob-surface);
+    border: 0.5px solid var(--oob-border);
+    border-radius: var(--oob-radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: box-shadow var(--oob-dur-normal) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-featured:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.oneops-blog-app .oob-featured__image {
+    background: var(--oob-surface-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    min-height: 200px;
+    overflow: hidden;
+}
+
+.oneops-blog-app .oob-featured__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.oneops-blog-app .oob-featured__hex-lg {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    opacity: 0.5;
+}
+
+.oneops-blog-app .oob-featured__hex-sm {
+    position: absolute;
+    bottom: 40px;
+    right: 50px;
+    opacity: 0.35;
+}
+
+.oneops-blog-app .oob-featured__placeholder {
+    font-size: 12px;
+    color: var(--oob-text-faint);
+}
+
+.oneops-blog-app .oob-featured__content {
+    padding: 36px 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.oneops-blog-app .oob-featured__label {
+    font-size: 11px;
+    color: var(--oob-accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.oneops-blog-app .oob-featured__title {
+    font-family: var(--oob-font-heading);
+    font-weight: 500;
+    font-size: 23px;
+    color: var(--oob-text);
+    line-height: 1.28;
+    margin: 0 0 10px;
+}
+
+.oneops-blog-app .oob-featured__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.oneops-blog-app .oob-featured__title a:hover {
+    color: var(--oob-accent);
+}
+
+.oneops-blog-app .oob-featured__excerpt {
+    font-size: 13.5px;
+    color: var(--oob-text-muted);
+    line-height: 1.65;
+    margin: 0 0 20px;
+}
+
+.oneops-blog-app .oob-featured__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--oob-text-faint);
+}
+
+.oneops-blog-app .oob-featured__avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #3A2A22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #E8A084;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.oneops-blog-app .oob-featured__author {
+    color: var(--oob-text-dim);
+}
+
+.oneops-blog-app .oob-featured__sep {
+    color: var(--oob-text-faint);
+}
+
+.oneops-blog-app .oob-featured__date {
+    color: var(--oob-text-faint);
+}
+
+.oneops-blog-app .oob-featured__time {
+    color: var(--oob-text-faint);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SECTION DIVIDER
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 20px;
+}
+
+.oneops-blog-app .oob-divider__label {
+    font-size: 13px;
+    color: var(--oob-text);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.oneops-blog-app .oob-divider__line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--oob-border-subtle);
+}
+
+.oneops-blog-app .oob-divider__sort {
+    font-size: 12px;
+    color: var(--oob-text-faint);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   POST GRID
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   POST CARDS
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-card {
+    background: var(--oob-surface);
+    border: 0.5px solid var(--oob-border);
+    border-radius: var(--oob-radius-card);
+    padding: 20px;
+    transition: transform var(--oob-dur-normal) var(--oob-ease),
+                box-shadow var(--oob-dur-normal) var(--oob-ease),
+                border-color var(--oob-dur-normal) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--oob-shadow-card);
+    border-color: var(--oob-border-subtle);
+}
+
+.oneops-blog-app .oob-card__hexagon {
+    margin-bottom: 14px;
+    display: block;
+}
+
+.oneops-blog-app .oob-card__title {
+    font-family: var(--oob-font-heading);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--oob-text);
+    line-height: 1.35;
+    margin: 0 0 8px;
+}
+
+.oneops-blog-app .oob-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.oneops-blog-app .oob-card__title a:hover {
+    color: var(--oob-accent);
+}
+
+.oneops-blog-app .oob-card__excerpt {
+    font-size: 12.5px;
+    color: var(--oob-text-dim);
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+.oneops-blog-app .oob-card__meta {
+    font-size: 11.5px;
+    color: var(--oob-text-subtle);
+}
+
+.oneops-blog-app .oob-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--oob-text-subtle);
+    flex-wrap: wrap;
+}
+
+.oneops-blog-app .oob-card__initials {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3A2A22;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #E8A084;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.oneops-blog-app .oob-card__author {
+    color: var(--oob-text-dim);
+}
+
+.oneops-blog-app .oob-card__separator {
+    color: var(--oob-text-faint);
+}
+
+.oneops-blog-app .oob-card__date {
+    color: var(--oob-text-subtle);
+}
+
+.oneops-blog-app .oob-card__reading-time {
+    color: var(--oob-text-subtle);
+}
+
+/* Card animation (fade-up on reveal) */
+.oneops-blog-app .oob-card--animate {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: oob-fade-up var(--oob-dur-normal) var(--oob-ease) forwards;
+}
+
+@keyframes oob-fade-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   CTA SECTION
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-cta {
+    background: var(--oob-surface-dark);
+    border-radius: var(--oob-radius);
+    padding: 48px 36px;
+    text-align: center;
+    margin-top: 44px;
+}
+
+.oneops-blog-app .oob-cta__title {
+    font-family: var(--oob-font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--oob-text);
+    margin-bottom: 12px;
+}
+
+.oneops-blog-app .oob-cta__desc {
+    font-size: 14px;
+    color: var(--oob-text-muted);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 24px;
+}
+
+.oneops-blog-app .oob-cta__btn {
+    display: inline-block;
+    font-family: var(--oob-font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--oob-accent-dark);
+    border: none;
+    padding: 11px 24px;
+    border-radius: var(--oob-radius-btn);
+    text-decoration: none;
+    transition: background var(--oob-dur-fast) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-cta__btn:hover {
+    background: var(--oob-accent);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PRELOADER / SKELETON
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes oob-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.oneops-blog-app .oob-preloader {
+    padding: 40px 0;
+}
+
+.oneops-blog-app .oob-preloader-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.oneops-blog-app .oob-skeleton-card {
+    background: var(--oob-surface);
+    border: 0.5px solid var(--oob-border);
+    border-radius: var(--oob-radius-card);
+    padding: 20px;
+    min-height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+
+.oneops-blog-app .oob-skeleton-card .oob-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(245, 238, 230, 0.04) 40%,
+        rgba(245, 238, 230, 0.06) 50%,
+        rgba(245, 238, 230, 0.04) 60%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: oob-shimmer 1.8s infinite linear;
+}
+
+.oneops-blog-app .oob-skeleton-line {
+    height: 12px;
+    border-radius: 4px;
+    background: var(--oob-surface-dark);
+    margin-bottom: 10px;
+}
+
+.oneops-blog-app .oob-skeleton-line--short {
+    width: 60%;
+}
+
+.oneops-blog-app .oob-skeleton-line--medium {
+    width: 80%;
+}
+
+.oneops-blog-app .oob-skeleton-line--full {
+    width: 100%;
+}
+
+.oneops-blog-app .oob-skeleton-line--title {
+    height: 16px;
+    width: 75%;
+    margin-bottom: 14px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   LOAD MORE BUTTON
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-load-more {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.oneops-blog-app .oob-load-more-btn {
+    display: inline-block;
+    font-family: var(--oob-font-body);
+    font-size: 12.5px;
+    color: var(--oob-text-muted);
+    background: transparent;
+    border: 0.5px solid rgba(245, 238, 230, 0.16);
+    padding: 9px 22px;
+    border-radius: var(--oob-radius-btn);
+    cursor: pointer;
+    transition: border-color var(--oob-dur-fast) var(--oob-ease),
+                color var(--oob-dur-fast) var(--oob-ease);
+}
+
+.oneops-blog-app .oob-load-more-btn:hover {
+    border-color: var(--oob-accent);
+    color: var(--oob-text);
+}
+
+.oneops-blog-app .oob-load-more-btn:focus-visible {
+    outline: 2px solid var(--oob-accent);
+    outline-offset: 2px;
+}
+
+.oneops-blog-app .oob-load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.oneops-blog-app .oob-load-more-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--oob-border);
+    border-top-color: var(--oob-accent);
+    border-radius: 50%;
+    animation: oob-spin 0.6s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes oob-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   EMPTY STATE
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--oob-text-dim);
+}
+
+.oneops-blog-app .oob-empty-state-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.oneops-blog-app .oob-empty-state-title {
+    font-family: var(--oob-font-heading);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--oob-text-muted);
+    margin-bottom: 8px;
+}
+
+.oneops-blog-app .oob-empty-state-text {
+    font-size: 13px;
+    color: var(--oob-text-faint);
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   ACCENT UTILITY
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.oneops-blog-app .oob-accent {
+    color: var(--oob-accent);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Desktop: ≥1024px — 3 columns ── */
+@media (min-width: 1024px) {
+    .oneops-blog-app .oob-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .oneops-blog-app .oob-preloader-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .oneops-blog-app .oob-container {
+        padding: 28px 40px 56px;
+    }
+}
+
+/* ── Tablet: 641–1023px — 2 columns ── */
+@media (min-width: 641px) and (max-width: 1023px) {
+    .oneops-blog-app .oob-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .oneops-blog-app .oob-preloader-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .oneops-blog-app .oob-container {
+        padding: 24px 24px 48px;
+    }
+
+    .oneops-blog-app .oob-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .oneops-blog-app .oob-hero__title {
+        font-size: 34px;
+    }
+
+    .oneops-blog-app .oob-nav__list {
+        gap: 18px;
+    }
+}
+
+/* ── Mobile: ≤640px — 1 column ── */
+@media (max-width: 640px) {
+    .oneops-blog-app .oob-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .oneops-blog-app .oob-preloader-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .oneops-blog-app .oob-container {
+        padding: 20px 16px 40px;
+    }
+
+    .oneops-blog-app .oob-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .oneops-blog-app .oob-featured__image {
+        min-height: 160px;
+    }
+
+    .oneops-blog-app .oob-hero__title {
+        font-size: 28px;
+    }
+
+    .oneops-blog-app .oob-hero__search {
+        max-width: 100%;
+    }
+
+    .oneops-blog-app .oob-cta {
+        padding: 32px 20px;
+    }
+
+    .oneops-blog-app .oob-nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .oneops-blog-app .oob-nav__links {
+        display: none;
+    }
+
+    .oneops-blog-app .oob-load-more-btn {
+        width: 100%;
+    }
+
+    .oneops-blog-app .oob-divider {
+        margin: 24px 0 16px;
+    }
+}

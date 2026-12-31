@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script
+  src="http://localhost:9200/widget/chatbot-widget.js"
+  data-bot-id="18fd2bfa-f21a-4fe2-927d-12264dc9694f"
+  data-api-key="pGea-weU"
+  data-bot-name="My Bot"
+  data-greeting="Hi! How can I help you today?">
+</script>
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneOps — Enterprise AI Operations Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --red:       #C23B2E;
+  --red-deep:  #A02820;
+  --rose:      #D4857A;
+  --mauve:     #7A5C6E;
+  --charcoal:  #3A2E35;
+  --charcoal2: #2A2030;
+  --offwhite:  #F7F2F0;
+  --blush:     #EBD5D0;
+  --blush2:    #F2E8E5;
+  --border:    #E4DADD;
+  --text2:     #6A5A60;
+  --text3:     #A090A0;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--offwhite);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ── UTILITY ── */
+.montserrat { font-family: 'Montserrat', sans-serif; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.red { color: var(--red); }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(194,59,46,0.25);
+  background: rgba(194,59,46,0.06);
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 20px;
+}
+.tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+
+/* ── PRISM SVG LOGO ── */
+.logo-mark { flex-shrink: 0; }
+.logo-wordmark {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 200;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+.logo-wordmark b { font-weight: 700; color: var(--red); }
+.logo-wordmark.light { color: #F0E8E5; }
+.logo-wordmark.light b { color: var(--rose); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 32px;
+  background: rgba(247,242,240,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--border);
+  transition: box-shadow .3s;
+}
+nav.scrolled {
+  box-shadow: 0 2px 16px rgba(58,46,53,0.08);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 4px; }
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+}
+.nav-links a:hover { color: var(--charcoal); }
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.btn-ghost-nav {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--charcoal); padding: 8px 20px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: transparent; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost-nav:hover { border-color: var(--charcoal); }
+.btn-primary-nav {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: white; padding: 9px 22px;
+  background: var(--red); border-radius: 6px;
+  cursor: pointer; border: none;
+  transition: background .2s;
+}
+.btn-primary-nav:hover { background: var(--red-deep); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--charcoal2);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 120px 32px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-prism {
+  position: absolute;
+  right: -80px; top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.04;
+  pointer-events: none;
+}
+.hero-bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.hero-inner {
+  max-width: 1180px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 24px;
+}
+.hero-label-line { width: 24px; height: 1px; background: var(--rose); }
+.hero-h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 200;
+  color: #F0E8E5;
+  letter-spacing: -0.5px;
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+.hero-h1 strong { font-weight: 800; color: var(--rose); display: block; }
+.hero-sub {
+  font-size: 17px; font-weight: 300;
+  color: rgba(240,232,229,0.55);
+  max-width: 480px; line-height: 1.75;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-hero-primary {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: white; background: var(--red);
+  padding: 14px 32px; border-radius: 7px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.btn-hero-primary:hover { background: var(--red-deep); transform: translateY(-1px); }
+.btn-hero-ghost {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(240,232,229,0.7);
+  padding: 14px 28px; border-radius: 7px;
+  border: 1px solid rgba(240,232,229,0.15);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color .2s, color .2s;
+  cursor: pointer;
+}
+.btn-hero-ghost:hover { border-color: rgba(240,232,229,0.4); color: #F0E8E5; }
+.hero-trust {
+  display: flex; align-items: center; gap: 20px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.trust-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .06em;
+  color: rgba(240,232,229,0.3);
+  white-space: nowrap;
+}
+.trust-logos { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.trust-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .08em;
+  color: rgba(240,232,229,0.2);
+  text-transform: uppercase;
+}
+
+/* ── HERO DASHBOARD MOCKUP ── */
+.hero-dashboard {
+  position: relative;
+}
+.dashboard-frame {
+  background: #1E1820;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+}
+.dash-topbar {
+  background: #2A2230;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.dash-dots { display: flex; gap: 6px; }
+.dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dash-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  color: rgba(240,232,229,0.4);
+}
+.dash-layout { display: grid; grid-template-columns: 150px 1fr; }
+.dash-sidebar {
+  background: #1A1620;
+  padding: 16px 0;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.dash-nav-item {
+  padding: 8px 16px;
+  font-size: 11px; font-weight: 500;
+  color: rgba(240,232,229,0.3);
+  display: flex; align-items: center; gap: 8px;
+}
+.dash-nav-item.active {
+  background: rgba(194,59,46,0.15);
+  color: #D4857A;
+}
+.dash-nav-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.dash-main { padding: 16px; }
+.dash-metrics {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px;
+}
+.dash-metric {
+  background: #2A2230;
+  border-radius: 8px; padding: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.dash-metric-label { font-size: 9px; font-weight: 500; letter-spacing: .06em; color: rgba(240,232,229,0.3); margin-bottom: 4px; text-transform: uppercase; }
+.dash-metric-val { font-family: 'Montserrat',sans-serif; font-size: 18px; font-weight: 600; color: #F0E8E5; line-height: 1; }
+.dash-metric-sub { font-size: 9px; color: #4CAF78; margin-top: 2px; }
+.dash-metric-sub.warn { color: #E88A4A; }
+.dash-card {
+  background: #2A2230;
+  border-radius: 8px; padding: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 8px;
+}
+.dash-card-title { font-size: 10px; font-weight: 600; letter-spacing: .06em; color: rgba(240,232,229,0.4); margin-bottom: 10px; text-transform: uppercase; }
+.dash-team-row {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 7px;
+}
+.dash-team-name { font-size: 10px; color: rgba(240,232,229,0.6); width: 60px; flex-shrink: 0; }
+.dash-bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+.dash-bar-fill { height: 100%; border-radius: 2px; }
+.dash-team-amt { font-size: 10px; color: rgba(240,232,229,0.4); width: 36px; text-align: right; }
+.dash-key-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.dash-key-row:last-child { border-bottom: none; }
+.dash-key-name { font-size: 10px; color: rgba(240,232,229,0.7); }
+.dash-key-code { font-family: monospace; font-size: 9px; color: rgba(240,232,229,0.25); background: rgba(255,255,255,0.05); padding: 2px 5px; border-radius: 3px; }
+.dash-badge { font-size: 8px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 10px; }
+.dash-badge.active { background: rgba(76,175,120,0.2); color: #4CAF78; }
+.dash-badge.warn { background: rgba(232,138,74,0.2); color: #E88A4A; }
+
+/* ── STATS STRIP ── */
+.stats-strip {
+  background: var(--charcoal);
+  padding: 36px 32px;
+}
+.stats-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0;
+}
+.stat-item {
+  padding: 0 40px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 38px; font-weight: 200;
+  color: #F0E8E5; letter-spacing: -1px; line-height: 1;
+}
+.stat-num b { font-weight: 700; color: var(--rose); }
+.stat-label { font-size: 12px; color: rgba(240,232,229,0.35); font-weight: 400; letter-spacing: .04em; }
+
+/* ── SECTION COMMON ── */
+.section { padding: 100px 32px; }
+.section-alt { background: white; }
+.section-blush { background: var(--blush2); }
+.section-dark { background: var(--charcoal2); }
+.section-center { text-align: center; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 16px;
+}
+.section-h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 200; color: var(--charcoal);
+  letter-spacing: -0.3px; line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-h2 b { font-weight: 800; color: var(--charcoal); }
+.section-h2.light { color: #F0E8E5; }
+.section-h2.light b { color: var(--rose); }
+.section-sub {
+  font-size: 17px; font-weight: 300; color: var(--text2);
+  max-width: 540px; line-height: 1.75;
+}
+.section-sub.center { margin: 0 auto; }
+.section-sub.light { color: rgba(240,232,229,0.45); }
+
+/* ── PROBLEM ── */
+.problem-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  margin-top: 56px;
+}
+.problem-card {
+  background: white; padding: 40px 36px;
+  border-top: 3px solid transparent;
+  transition: border-color .3s;
+}
+.problem-card:hover { border-top-color: var(--red); }
+.problem-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--blush); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+}
+.problem-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--charcoal);
+  margin-bottom: 12px; letter-spacing: -.2px;
+}
+.problem-body { font-size: 14px; color: var(--text2); line-height: 1.75; }
+
+/* ── FEATURES ── */
+.features-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  margin-bottom: 100px;
+}
+.features-layout:last-child { margin-bottom: 0; }
+.features-layout.reverse { direction: rtl; }
+.features-layout.reverse > * { direction: ltr; }
+.feature-visual {
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--offwhite);
+}
+.feature-screen {
+  background: white; padding: 24px;
+}
+.feature-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+.feature-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px; font-weight: 200; color: var(--charcoal);
+  letter-spacing: -.3px; line-height: 1.2; margin-bottom: 16px;
+}
+.feature-title b { font-weight: 800; }
+.feature-body { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 28px; }
+.feature-checks { display: flex; flex-direction: column; gap: 12px; }
+.feature-check {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text2);
+}
+.check-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(194,59,46,0.1);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── COMPARISON ── */
+.comparison-table {
+  width: 100%; border-collapse: collapse;
+  margin-top: 56px;
+  background: white;
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.comparison-table th, .comparison-table td {
+  padding: 16px 24px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.comparison-table th {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text3); background: var(--offwhite);
+}
+.comparison-table th.highlight {
+  background: var(--charcoal); color: var(--rose);
+}
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table td:not(:first-child) { text-align: center; }
+.comparison-table td.highlight { background: rgba(194,59,46,0.04); }
+.check-yes { color: #22a25a; font-size: 16px; font-weight: 700; }
+.check-no { color: #CCC; font-size: 16px; }
+.check-partial { color: var(--rose); font-size: 13px; font-weight: 600; }
+.row-label { font-weight: 500; color: var(--charcoal); }
+
+/* ── HOW IT WORKS ── */
+.steps-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 0;
+  margin-top: 56px;
+}
+.step-item {
+  padding: 44px 40px;
+  position: relative;
+}
+.step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 60px; bottom: 60px; width: 1px;
+  background: var(--border);
+}
+.step-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 64px; font-weight: 800; color: rgba(194,59,46,0.08);
+  line-height: 1; margin-bottom: 20px; letter-spacing: -2px;
+}
+.step-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--charcoal);
+  margin-bottom: 12px; letter-spacing: -.2px;
+}
+.step-body { font-size: 14px; color: var(--text2); line-height: 1.8; }
+
+/* ── TESTIMONIALS ── */
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 56px;
+}
+.testi-card {
+  background: white; border-radius: 16px;
+  padding: 36px 32px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 24px;
+  transition: box-shadow .2s, transform .2s;
+}
+.testi-card:hover {
+  box-shadow: 0 12px 40px rgba(58,46,53,0.08);
+  transform: translateY(-2px);
+}
+.testi-stars { display: flex; gap: 3px; }
+.testi-star { width: 14px; height: 14px; color: var(--red); }
+.testi-quote {
+  font-size: 15px; color: var(--charcoal);
+  line-height: 1.75; font-weight: 400;
+  font-style: italic;
+}
+.testi-quote::before { content: '"'; color: var(--rose); font-size: 24px; font-style: normal; line-height: 0; vertical-align: -6px; margin-right: 4px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.testi-name { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+.testi-role { font-size: 12px; color: var(--text3); }
+
+/* ── PRICING ── */
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 56px; align-items: start;
+}
+.pricing-card {
+  background: white; border-radius: 20px;
+  padding: 40px 36px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.pricing-card.featured {
+  background: var(--charcoal);
+  border-color: transparent;
+  transform: scale(1.03);
+  box-shadow: 0 24px 60px rgba(58,46,53,0.25);
+}
+.pricing-featured-tag {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--red); color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 16px; border-radius: 20px; white-space: nowrap;
+}
+.pricing-tier {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 16px;
+}
+.pricing-tier.light { color: rgba(240,232,229,0.35); }
+.pricing-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px; font-weight: 200;
+  color: var(--charcoal); line-height: 1;
+  margin-bottom: 4px; letter-spacing: -1px;
+}
+.pricing-price.light { color: #F0E8E5; }
+.pricing-price sup { font-size: 22px; font-weight: 500; vertical-align: super; }
+.pricing-price span { font-size: 14px; font-weight: 400; color: var(--text3); }
+.pricing-price.light span { color: rgba(240,232,229,0.35); }
+.pricing-desc { font-size: 13px; color: var(--text2); margin-bottom: 32px; line-height: 1.6; }
+.pricing-desc.light { color: rgba(240,232,229,0.45); }
+.pricing-divider { height: 1px; background: var(--border); margin-bottom: 28px; }
+.pricing-divider.light { background: rgba(255,255,255,0.08); }
+.pricing-features { display: flex; flex-direction: column; gap: 13px; margin-bottom: 36px; }
+.pricing-feature {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text2);
+}
+.pricing-feature.light { color: rgba(240,232,229,0.6); }
+.pf-check {
+  width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+  color: var(--red);
+}
+.pf-check.light { color: var(--rose); }
+.btn-pricing {
+  display: block; width: 100%; text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 13px 24px; border-radius: 8px;
+  cursor: pointer; transition: all .2s;
+}
+.btn-pricing.outline {
+  border: 1.5px solid var(--border); color: var(--charcoal);
+  background: transparent;
+}
+.btn-pricing.outline:hover { border-color: var(--charcoal); }
+.btn-pricing.solid {
+  background: var(--red); color: white; border: none;
+}
+.btn-pricing.solid:hover { background: var(--red-deep); }
+.btn-pricing.ghost-light {
+  border: 1.5px solid rgba(255,255,255,0.2); color: #F0E8E5;
+  background: transparent;
+}
+.btn-pricing.ghost-light:hover { border-color: rgba(255,255,255,0.5); }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 120px 32px;
+  background: var(--red);
+  position: relative; overflow: hidden;
+}
+.cta-bg { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.04); }
+.cta-inner {
+  max-width: 720px; margin: 0 auto;
+  text-align: center; position: relative; z-index: 1;
+}
+.cta-h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 4vw, 52px); font-weight: 200;
+  color: white; letter-spacing: -0.5px; line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-h2 b { font-weight: 800; }
+.cta-sub { font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 44px; font-weight: 300; line-height: 1.7; }
+.cta-actions { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-cta-white {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--red); background: white;
+  padding: 15px 36px; border-radius: 8px;
+  cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-cta-white:hover { background: var(--offwhite); transform: translateY(-1px); }
+.btn-cta-outline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: white;
+  padding: 15px 32px; border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  cursor: pointer; transition: all .2s;
+}
+.btn-cta-outline:hover { border-color: white; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal2);
+  padding: 72px 32px 40px;
+}
+.footer-inner {
+  max-width: 1180px; margin: 0 auto;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand-logo { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.footer-brand-desc { font-size: 13px; color: rgba(240,232,229,0.3); line-height: 1.75; max-width: 240px; }
+.footer-col-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(240,232,229,0.25); margin-bottom: 16px;
+}
+.footer-link {
+  display: block; font-size: 13px;
+  color: rgba(240,232,229,0.4); margin-bottom: 10px;
+  transition: color .2s;
+}
+.footer-link:hover { color: rgba(240,232,229,0.8); }
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: 12px; color: rgba(240,232,229,0.2); }
+.footer-badges { display: flex; gap: 12px; }
+.footer-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(240,232,229,0.25);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fadeup { animation: fadeUp .7s ease both; }
+.delay-1 { animation-delay: .1s; }
+.delay-2 { animation-delay: .22s; }
+.delay-3 { animation-delay: .34s; }
+.delay-4 { animation-delay: .46s; }
+.delay-5 { animation-delay: .58s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+  .hero-dashboard { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .stats-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .stat-item { border-right: none; padding: 0; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .features-layout { grid-template-columns: 1fr; }
+  .features-layout.reverse { direction: ltr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step-item::after { display: none; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.featured { transform: none; }
+  .comparison-table { font-size: 11px; }
+  .comparison-table th, .comparison-table td { padding: 10px 12px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="24" height="28" viewBox="0 0 80 80" fill="none">
+        <polygon points="40,6 68,22 68,56 40,40" fill="#D4857A"/>
+        <polygon points="68,56 40,72 12,56 40,40" fill="#7A5C6E"/>
+        <polygon points="12,56 12,22 40,6 40,40" fill="#C23B2E"/>
+        <polygon points="40,6 68,22 68,56 40,72 12,56 12,22" fill="none" stroke="white" stroke-width="1.5" opacity="0.2"/>
+        <line x1="40" y1="6" x2="40" y2="40" stroke="white" stroke-width="1" opacity="0.15"/>
+        <line x1="68" y1="56" x2="40" y2="40" stroke="white" stroke-width="1" opacity="0.15"/>
+        <line x1="12" y1="56" x2="40" y2="40" stroke="white" stroke-width="1" opacity="0.15"/>
+      </svg>
+      <span style="font-family:'Montserrat',sans-serif; font-size:17px; font-weight:200; color:#3A2E35; letter-spacing:1.5px;">ONE<b style="font-weight:700; color:#C23B2E;">OPS</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#" style="color:#C23B2E; font-weight:600;">Docs</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn-ghost-nav">Log in</button>
+      <button class="btn-primary-nav">Get early access</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-bg-ring" style="width:900px;height:900px;right:-400px;top:50%;transform:translateY(-50%);"></div>
+  <div class="hero-bg-ring" style="width:600px;height:600px;right:-200px;top:50%;transform:translateY(-50%);"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label animate-fadeup">
+        <span class="hero-label-line"></span>
+        Enterprise AI Operations
+      </div>
+      <h1 class="hero-h1 animate-fadeup delay-1">
+        Every AI key.<br>Every team.<br>
+        <strong>One platform.</strong>
+      </h1>
+      <p class="hero-sub animate-fadeup delay-2">
+        OneOps is the control plane for enterprise AI. Manage keys, track spend by team and person, enforce budgets, and govern access across every AI model your company uses.
+      </p>
+      <div class="hero-actions animate-fadeup delay-3">
+        <a href="#" class="btn-hero-primary">
+          Book a demo
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><line x1="3" y1="8" x2="13" y2="8" stroke="white" stroke-width="1.8" stroke-linecap="round"/><polyline points="9,4 13,8 9,12" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#features" class="btn-hero-ghost">
+          See how it works
+        </a>
+      </div>
+      <div class="hero-trust animate-fadeup delay-4">
+        <span class="trust-label">Trusted by teams at</span>
+        <div class="trust-logos">
+          <span class="trust-logo">Acme Corp</span>
+          <span class="trust-logo">Nexus AI</span>
+          <span class="trust-logo">Meridian</span>
+          <span class="trust-logo">Vortex Labs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="hero-dashboard animate-fadeup delay-3">
+      <div class="dashboard-frame">
+        <div class="dash-topbar">
+          <div class="dash-dots">
+            <div class="dash-dot" style="background:#5A4A52;"></div>
+            <div class="dash-dot" style="background:#5A4A52;"></div>
+            <div class="dash-dot" style="background:#5A4A52;"></div>
+          </div>
+          <div class="dash-title">ONEOPS DASHBOARD</div>
+          <div style="width:48px;"></div>
+        </div>
+        <div class="dash-layout">
+          <div class="dash-sidebar">
+            <div class="dash-nav-item active"><div class="dash-nav-dot"></div> Dashboard</div>
+            <div class="dash-nav-item"><div class="dash-nav-dot"></div> API Keys</div>
+            <div class="dash-nav-item"><div class="dash-nav-dot"></div> Teams</div>
+            <div class="dash-nav-item"><div class="dash-nav-dot"></div> Spend</div>
+            <div class="dash-nav-item"><div class="dash-nav-dot"></div> Members</div>
+            <div class="dash-nav-item"><div class="dash-nav-dot"></div> Knowledge</div>
+            <div style="margin: 16px 12px 8px; padding: 10px 12px; background: rgba(194,59,46,0.15); border-radius: 6px;">
+              <div style="font-size:8px; color:rgba(240,232,229,0.3); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;">Budget</div>
+              <div style="font-size:13px; font-weight:600; color:#F0E8E5; font-family:'Montserrat',sans-serif; margin-bottom:6px;">82%</div>
+              <div style="height:3px; background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden;">
+                <div style="width:82%; height:100%; background:#E88A4A; border-radius:2px;"></div>
+              </div>
+              <div style="font-size:8px; color:#E88A4A; margin-top:4px;">9 days left</div>
+            </div>
+          </div>
+          <div class="dash-main">
+            <div class="dash-metrics">
+              <div class="dash-metric">
+                <div class="dash-metric-label">Total Spend</div>
+                <div class="dash-metric-val">$8,240</div>
+                <div class="dash-metric-sub">+12% vs Apr</div>
+              </div>
+              <div class="dash-metric">
+                <div class="dash-metric-label">Active Keys</div>
+                <div class="dash-metric-val">14</div>
+                <div class="dash-metric-sub warn">2 expiring</div>
+              </div>
+              <div class="dash-metric">
+                <div class="dash-metric-label">Members</div>
+                <div class="dash-metric-val">23</div>
+                <div class="dash-metric-sub">4 teams</div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-title">Team Spend</div>
+              <div class="dash-team-row">
+                <div class="dash-team-name" style="color:#8FB8FF;">Dev</div>
+                <div class="dash-bar-track"><div class="dash-bar-fill" style="width:75%; background:#5E8AD4;"></div></div>
+                <div class="dash-team-amt">$3.2k</div>
+              </div>
+              <div class="dash-team-row">
+                <div class="dash-team-name" style="color:#4CAF78;">Mktg</div>
+                <div class="dash-bar-track"><div class="dash-bar-fill" style="width:52%; background:#4CAF78;"></div></div>
+                <div class="dash-team-amt">$2.2k</div>
+              </div>
+              <div class="dash-team-row">
+                <div class="dash-team-name" style="color:#E88A4A;">Sales</div>
+                <div class="dash-bar-track"><div class="dash-bar-fill" style="width:38%; background:#E88A4A;"></div></div>
+                <div class="dash-team-amt">$1.6k</div>
+              </div>
+              <div class="dash-team-row">
+                <div class="dash-team-name" style="color:#B07ACC;">Ops</div>
+                <div class="dash-bar-track"><div class="dash-bar-fill" style="width:18%; background:#9A6AB0;"></div></div>
+                <div class="dash-team-amt">$760</div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-title">API Keys</div>
+              <div class="dash-key-row">
+                <div class="dash-key-name">Claude Sonnet 4</div>
+                <div class="dash-key-code">sk-ant-...4f2a</div>
+                <div class="dash-badge active">Active</div>
+              </div>
+              <div class="dash-key-row">
+                <div class="dash-key-name">Gemini 1.5 Pro</div>
+                <div class="dash-key-code">AIza...8xKj</div>
+                <div class="dash-badge warn">Expiring</div>
+              </div>
+              <div class="dash-key-row">
+                <div class="dash-key-name">GPT-4o</div>
+                <div class="dash-key-code">sk-...9aBc</div>
+                <div class="dash-badge warn">Expiring</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num"><b>40+</b></div>
+      <div class="stat-label">AI providers supported</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<b>%</b></div>
+      <div class="stat-label">key-level visibility</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><b>0</b></div>
+      <div class="stat-label">keys living in Slack or Notion</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><b>1</b></div>
+      <div class="stat-label">platform to manage them all</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROBLEM ═══════════ -->
+<section class="section section-alt" id="problem">
+  <div class="container">
+    <div class="section-eyebrow">The problem</div>
+    <h2 class="section-h2">Your teams are using 12 AI tools.<br><b>You have no idea who authorized half of them.</b></h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="problem-title">Keys scattered everywhere</div>
+        <div class="problem-body">API keys living in Slack threads, Notion pages, and engineers' .env files. No rotation schedule, no audit trail, no visibility into who has what.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="problem-title">Spend is a complete mystery</div>
+        <div class="problem-body">You get a $14,000 invoice from Anthropic at month-end and spend two days piecing together which team burned it — with no person-level breakdown anywhere.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="problem-title">Zero access governance</div>
+        <div class="problem-body">Marketing has access to the same models as your infrastructure team — no usage policies, no budget limits, no offboarding process when someone leaves.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-eyebrow">What OneOps does</div>
+    <h2 class="section-h2">Everything your AI operations team<br><b>needs in one dashboard.</b></h2>
+
+    <!-- Feature 1 -->
+    <div class="features-layout" style="margin-top:64px;">
+      <div class="feature-visual">
+        <div class="feature-screen">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B0A0A6; margin-bottom:16px;">API Key Vault</div>
+          <div style="display:flex; flex-direction:column; gap:0;">
+            <div style="display:grid; grid-template-columns:1fr 90px 70px 60px; gap:8px; padding:8px 12px; background:#F7F2F0; border-radius:6px 6px 0 0; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#B0A0A6;">
+              <span>Key / Provider</span><span>Team</span><span>Monthly</span><span>Status</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 90px 70px 60px; gap:8px; padding:12px; border: 1px solid #EDE6E4; border-top:none; align-items:center;">
+              <div>
+                <div style="font-size:13px; font-weight:600; color:#3A2E35;">Claude Sonnet 4</div>
+                <div style="font-family:monospace; font-size:11px; color:#B0A0A6; background:#F7F2F0; display:inline-block; padding:1px 6px; border-radius:3px; margin-top:3px;">sk-ant-...4f2a</div>
+              </div>
+              <div style="font-size:12px; color:#6A5A60;">Development</div>
+              <div style="font-size:13px; font-weight:600; color:#3A2E35;">$1,840</div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:#E8F5E9; color:#2E7D32; padding:3px 8px; border-radius:10px; text-align:center;">Active</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 90px 70px 60px; gap:8px; padding:12px; border: 1px solid #EDE6E4; border-top:none; align-items:center; background:#FFFBF8;">
+              <div>
+                <div style="font-size:13px; font-weight:600; color:#3A2E35;">Gemini 1.5 Pro</div>
+                <div style="font-family:monospace; font-size:11px; color:#B0A0A6; background:#F7F2F0; display:inline-block; padding:1px 6px; border-radius:3px; margin-top:3px;">AIza...8xKj</div>
+              </div>
+              <div style="font-size:12px; color:#6A5A60;">Marketing</div>
+              <div style="font-size:13px; font-weight:600; color:#3A2E35;">$1,490</div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:#FFF3E0; color:#E65100; padding:3px 8px; border-radius:10px; text-align:center;">Expiring</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 90px 70px 60px; gap:8px; padding:12px; border: 1px solid #EDE6E4; border-top:none; border-radius:0 0 8px 8px; align-items:center;">
+              <div>
+                <div style="font-size:13px; font-weight:600; color:#3A2E35;">Bedrock Titan</div>
+                <div style="font-family:monospace; font-size:11px; color:#B0A0A6; background:#F7F2F0; display:inline-block; padding:1px 6px; border-radius:3px; margin-top:3px;">AKIA...7P3M</div>
+              </div>
+              <div style="font-size:12px; color:#6A5A60;">Development</div>
+              <div style="font-size:13px; font-weight:600; color:#3A2E35;">$1,340</div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:#E8F5E9; color:#2E7D32; padding:3px 8px; border-radius:10px; text-align:center;">Active</div>
+            </div>
+          </div>
+          <div style="margin-top:16px; padding:12px 16px; background:#FAE5E3; border-radius:8px; display:flex; align-items:center; gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="#C23B2E"><path d="M8 1L1 14h14L8 1zm0 3l3.5 7h-7L8 4z"/></svg>
+            <div style="font-size:12px; color:#A02820;">Gemini key expires in 6 days — <strong>renew now</strong></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="feature-eyebrow">01 — Key Vault</div>
+        <h3 class="feature-title">One vault for every<br><b>AI key you own</b></h3>
+        <p class="feature-body">Centrally store, rotate, and monitor API keys for Claude, Gemini, OpenAI, Bedrock, Groq, Mistral, and 40+ other providers. No more keys scattered across .env files and Slack threads.</p>
+        <div class="feature-checks">
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Expiry alerts at 14, 7, and 3 days — Slack + email
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Full audit log of every key action — who touched what, when
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            One-click rotation without cycling the underlying provider key
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="features-layout reverse">
+      <div>
+        <div class="feature-eyebrow">02 — Spend Tracking</div>
+        <h3 class="feature-title">Know exactly what<br><b>AI costs — and who.</b></h3>
+        <p class="feature-body">Track spending by provider, model, team, and individual member in real time. Set monthly budgets with hard caps. No more end-of-month invoice surprises.</p>
+        <div class="feature-checks">
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Per-person spend attribution — every API call tracked to a name
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Budget alerts at 50%, 75%, 90% — soft or hard caps
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Export spend reports for finance chargebacks
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-screen">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B0A0A6; margin-bottom:16px;">Team Spend — May 2025</div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <div style="display:flex; align-items:center; gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:#4f6ef7;"></div><span style="font-size:13px;font-weight:600;color:#3A2E35;">Development</span></div>
+                <span style="font-size:13px;font-weight:600;color:#3A2E35;">$3,180</span>
+              </div>
+              <div style="height:8px;background:#EDE6E4;border-radius:4px;overflow:hidden;"><div style="width:75%;height:100%;background:#4f6ef7;border-radius:4px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <div style="display:flex; align-items:center; gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:#22c55e;"></div><span style="font-size:13px;font-weight:600;color:#3A2E35;">Marketing</span></div>
+                <span style="font-size:13px;font-weight:600;color:#3A2E35;">$2,210</span>
+              </div>
+              <div style="height:8px;background:#EDE6E4;border-radius:4px;overflow:hidden;"><div style="width:52%;height:100%;background:#22c55e;border-radius:4px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <div style="display:flex; align-items:center; gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:#f59e0b;"></div><span style="font-size:13px;font-weight:600;color:#3A2E35;">Sales</span></div>
+                <span style="font-size:13px;font-weight:600;color:#3A2E35;">$1,620</span>
+              </div>
+              <div style="height:8px;background:#EDE6E4;border-radius:4px;overflow:hidden;"><div style="width:38%;height:100%;background:#f59e0b;border-radius:4px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <div style="display:flex; align-items:center; gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:#a78bfa;"></div><span style="font-size:13px;font-weight:600;color:#3A2E35;">Operations</span></div>
+                <span style="font-size:13px;font-weight:600;color:#3A2E35;">$760</span>
+              </div>
+              <div style="height:8px;background:#EDE6E4;border-radius:4px;overflow:hidden;"><div style="width:18%;height:100%;background:#a78bfa;border-radius:4px;"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="padding:14px;background:#F7F2F0;border-radius:8px;">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#B0A0A6;margin-bottom:4px;">Total</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:200;color:#3A2E35;">$8,240</div>
+              <div style="font-size:11px;color:#22c55e;margin-top:2px;">+12% vs Apr</div>
+            </div>
+            <div style="padding:14px;background:#FFF8F6;border:1px solid #F5C0BB;border-radius:8px;">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#B0A0A6;margin-bottom:4px;">Forecast</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:200;color:#3A2E35;">$9,820</div>
+              <div style="font-size:11px;color:#E65100;margin-top:2px;">82% of budget</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="features-layout">
+      <div class="feature-visual">
+        <div class="feature-screen">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B0A0A6; margin-bottom:16px;">Team Access Control</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:16px;border:1px solid #EDE6E4;border-radius:10px;border-left:3px solid #4f6ef7;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:28px;height:28px;background:#EFF3FF;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#4f6ef7;">DEV</div>
+                  <div style="font-size:13px;font-weight:600;color:#3A2E35;">Development</div>
+                </div>
+                <div style="font-size:12px;color:#6A5A60;">8 members</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <div style="font-size:10px;font-weight:600;background:#EFF3FF;color:#3552C0;padding:3px 8px;border-radius:10px;">Claude Sonnet 4</div>
+                <div style="font-size:10px;font-weight:600;background:#FFF4E5;color:#B36200;padding:3px 8px;border-radius:10px;">Bedrock Titan</div>
+                <div style="font-size:10px;font-weight:600;background:#EFF3FF;color:#3552C0;padding:3px 8px;border-radius:10px;">Claude Haiku</div>
+              </div>
+            </div>
+            <div style="padding:16px;border:1px solid #EDE6E4;border-radius:10px;border-left:3px solid #22c55e;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:28px;height:28px;background:#F0FDF4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#16a34a;">MKT</div>
+                  <div style="font-size:13px;font-weight:600;color:#3A2E35;">Marketing</div>
+                </div>
+                <div style="font-size:12px;color:#6A5A60;">6 members</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <div style="font-size:10px;font-weight:600;background:#F0FDF4;color:#166534;padding:3px 8px;border-radius:10px;">Gemini 1.5 Pro</div>
+                <div style="font-size:10px;font-weight:600;background:#F0FDF4;color:#166534;padding:3px 8px;border-radius:10px;">Gemini Flash</div>
+              </div>
+            </div>
+            <div style="padding:16px;border:1px solid #EDE6E4;border-radius:10px;border-left:3px solid #f59e0b;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:28px;height:28px;background:#FEFCE8;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#ca8a04;">SLS</div>
+                  <div style="font-size:13px;font-weight:600;color:#3A2E35;">Sales</div>
+                </div>
+                <div style="font-size:12px;color:#6A5A60;">5 members</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <div style="font-size:10px;font-weight:600;background:#F5F5F5;color:#444;padding:3px 8px;border-radius:10px;">GPT-4o</div>
+                <div style="font-size:10px;font-weight:600;background:#F5F5F5;color:#444;padding:3px 8px;border-radius:10px;">GPT-3.5 Turbo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="feature-eyebrow">03 — Access Control</div>
+        <h3 class="feature-title">Give each team<br><b>the right model.</b></h3>
+        <p class="feature-body">Assign specific AI models to specific teams with zero code changes. Dev gets Claude + Bedrock. Marketing gets Gemini. Sales gets GPT-4o. Reconfigure access in seconds.</p>
+        <div class="feature-checks">
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            SSO/SCIM — auto-provision and deprovision via Okta, Azure AD
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Role-based permissions — Admin, Team Lead, Member, Viewer
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Instant access revocation — no key rotation required
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 4: PII Guardrails -->
+    <div class="features-layout reverse">
+      <div>
+        <div class="feature-eyebrow">04 — PII Guardrails</div>
+        <h3 class="feature-title">Stop sensitive data from<br><b>leaving your org.</b></h3>
+        <p class="feature-body">Every prompt your team sends is scanned in real time before it reaches any LLM provider. Names, emails, SSNs, card numbers, medical records, financial data — all caught and handled before they leave your network.</p>
+        <div class="feature-checks">
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Block, redact, or alert — configurable per team or provider
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Detects 20+ PII types — names, emails, SSNs, IBANs, health data, and more
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Full violation log for GDPR, HIPAA, and SOC 2 audits
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Custom rules — flag internal project names, client IDs, proprietary terms
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-screen" style="padding:24px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B0A0A6; margin-bottom:16px;">PII Guardrail — Live Scan</div>
+
+          <!-- Prompt input area -->
+          <div style="background:#F7F2F0; border-radius:10px; padding:14px 16px; border:1px solid #EDE6E4; margin-bottom:12px; font-size:13px; color:#3A2E35; line-height:1.7; position:relative;">
+            Write a follow-up email to
+            <span style="background:#FECACA; color:#991B1B; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:600; border:1px solid #FCA5A5;">John Smith</span>
+            at
+            <span style="background:#FECACA; color:#991B1B; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:600; border:1px solid #FCA5A5;">john@acme.com</span>
+            about the Q3 contract renewal worth
+            <span style="background:#FEF3C7; color:#92400E; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:600; border:1px solid #FDE68A;">$240,000</span>
+            <div style="position:absolute; top:-8px; right:12px; background:#C23B2E; color:white; font-family:'Montserrat',sans-serif; font-size:8px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:10px;">Scanning...</div>
+          </div>
+
+          <!-- Detection results -->
+          <div style="background:#FFF8F6; border:1px solid #FECDCA; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="#C23B2E"><path d="M8 1L1 14h14L8 1zm0 3l3.5 7h-7L8 4z"/></svg>
+              <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C23B2E;">3 PII violations detected</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px;">
+                <span style="display:flex; align-items:center; gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#EF4444;flex-shrink:0;"></span>Person name detected</span>
+                <span style="background:#FEE2E2; color:#991B1B; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; padding:2px 8px; border-radius:10px;">REDACTED</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px;">
+                <span style="display:flex; align-items:center; gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#EF4444;flex-shrink:0;"></span>Email address detected</span>
+                <span style="background:#FEE2E2; color:#991B1B; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; padding:2px 8px; border-radius:10px;">REDACTED</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px;">
+                <span style="display:flex; align-items:center; gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#F59E0B;flex-shrink:0;"></span>Financial amount — logged</span>
+                <span style="background:#FEF3C7; color:#92400E; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; padding:2px 8px; border-radius:10px;">FLAGGED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean prompt output -->
+          <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:14px 16px;">
+            <div style="font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#166534; margin-bottom:8px;">✓ Sanitised prompt sent to LLM</div>
+            <div style="font-size:12px; color:#166534; line-height:1.7;">Write a follow-up email to <span style="background:#BBF7D0; padding:1px 5px; border-radius:3px;">[NAME]</span> at <span style="background:#BBF7D0; padding:1px 5px; border-radius:3px;">[EMAIL]</span> about the Q3 contract renewal worth <span style="background:#FEF9C3; padding:1px 5px; border-radius:3px; color:#854D0E;">[AMOUNT]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 5: Team Knowledge Base -->
+    <div class="features-layout" style="margin-bottom:0;">
+      <div class="feature-visual">
+        <div class="feature-screen" style="padding:24px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B0A0A6; margin-bottom:16px;">Knowledge Base — Context Savings</div>
+
+          <!-- KB items -->
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:#F7F2F0; border-radius:8px; border:1px solid #EDE6E4;">
+              <div style="width:28px;height:28px;background:#EFF3FF;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="#4f6ef7"><path d="M2 3h12v2H2zm0 4h8v2H2zm0 4h10v2H2z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:#3A2E35;">Brand voice guidelines</div>
+                <div style="font-size:10px;color:#B0A0A6;">Marketing · 847 tokens · auto-injected</div>
+              </div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#DCFCE7;color:#166534;padding:2px 7px;border-radius:10px;">Active</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:#F7F2F0; border-radius:8px; border:1px solid #EDE6E4;">
+              <div style="width:28px;height:28px;background:#F0FDF4;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="#16a34a"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:#3A2E35;">Product feature descriptions</div>
+                <div style="font-size:10px;color:#B0A0A6;">Marketing · 1,240 tokens · auto-injected</div>
+              </div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#DCFCE7;color:#166534;padding:2px 7px;border-radius:10px;">Active</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:#F7F2F0; border-radius:8px; border:1px solid #EDE6E4;">
+              <div style="width:28px;height:28px;background:#FEF3C7;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="#d97706"><path d="M8 1l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:#3A2E35;">Target persona definitions</div>
+                <div style="font-size:10px;color:#B0A0A6;">Marketing · 620 tokens · auto-injected</div>
+              </div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#DCFCE7;color:#166534;padding:2px 7px;border-radius:10px;">Active</div>
+            </div>
+          </div>
+
+          <!-- Savings meter -->
+          <div style="background:var(--charcoal,#3A2E35); border-radius:10px; padding:14px 16px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; text-align:center;">
+            <div>
+              <div style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:200; color:#F0E8E5; letter-spacing:-0.5px; line-height:1;">2,707</div>
+              <div style="font-size:9px; color:rgba(240,232,229,0.35); margin-top:3px;">tokens auto-injected</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.08); border-right:1px solid rgba(255,255,255,0.08);">
+              <div style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:700; color:#D4857A; letter-spacing:-0.5px; line-height:1;">$0</div>
+              <div style="font-size:9px; color:rgba(240,232,229,0.35); margin-top:3px;">extra cost per member</div>
+            </div>
+            <div>
+              <div style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:200; color:#4CAF78; letter-spacing:-0.5px; line-height:1;">$840</div>
+              <div style="font-size:9px; color:rgba(240,232,229,0.35); margin-top:3px;">saved / month (team of 6)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="feature-eyebrow">05 — Team Knowledge Base</div>
+        <h3 class="feature-title">Your team's context,<br><b>auto-injected. Zero waste.</b></h3>
+        <p class="feature-body">Build a team-specific knowledge base — brand guidelines, codebase conventions, product specs, client context. OneOps automatically injects the right KB into every LLM request, so your team never has to paste background context again.</p>
+        <div style="background:var(--blush2,#F2E8E5); border-radius:12px; padding:20px 24px; margin-bottom:24px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--red,#C23B2E); margin-bottom:10px;">The cost saving</div>
+          <div style="font-size:14px; color:var(--charcoal,#3A2E35); line-height:1.7;">If each of your 6 Marketing team members pastes <strong>2,000 tokens</strong> of context per prompt, 70 times a day — that's <strong>840,000 tokens wasted daily</strong>. OneOps injects it once, centrally, and eliminates the redundancy entirely.</div>
+          <div style="margin-top:12px; display:flex; gap:16px;">
+            <div style="text-align:center;">
+              <div style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:700; color:var(--red,#C23B2E);">~$840</div>
+              <div style="font-size:11px; color:var(--text2,#6A5A60);">saved / month</div>
+            </div>
+            <div style="width:1px; background:var(--border,#E4DADD);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:700; color:var(--red,#C23B2E);">~$10k</div>
+              <div style="font-size:11px; color:var(--text2,#6A5A60);">saved / year</div>
+            </div>
+            <div style="width:1px; background:var(--border,#E4DADD);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:700; color:var(--red,#C23B2E);">100%</div>
+              <div style="font-size:11px; color:var(--text2,#6A5A60);">consistent responses</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-checks">
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Team-scoped — Marketing, Dev, Sales each get their own KB
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Versioned and owned — every doc has an author and review date
+          </div>
+          <div class="feature-check">
+            <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+            Smart injection — only relevant KB chunks sent, not the whole library
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section class="section section-blush" id="how">
+  <div class="container section-center">
+    <div class="section-eyebrow">Setup in minutes</div>
+    <h2 class="section-h2">Connect. Assign. <b>Control.</b></h2>
+    <p class="section-sub center">Three steps to full visibility over every AI tool in your company.</p>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-title">Connect your providers</div>
+        <div class="step-body">Paste in your API keys for any AI provider — Claude, OpenAI, Gemini, Bedrock, Mistral, Groq, and more. OneOps vaults them with AES-256 encryption immediately.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-title">Create teams, assign models</div>
+        <div class="step-body">Set up your teams and choose which AI models each one can access. Define monthly budgets per team or per person. Sync with Okta or Azure AD via SCIM.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-title">Track, alert, optimize</div>
+        <div class="step-body">Watch spend in real time. Get alerts before limits are hit. Rotate keys on schedule. Pull reports for finance. One dashboard for all of it — forever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMPARE ═══════════ -->
+<section class="section section-alt" id="compare">
+  <div class="container">
+    <div class="section-eyebrow">How we're different</div>
+    <h2 class="section-h2">Built for operations teams,<br><b>not just developers.</b></h2>
+    <p class="section-sub">LiteLLM and Portkey are great for routing API calls. OneOps is built for the layer above — governing who has access, what they're spending, and whether they're following policy.</p>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th style="width:34%;">Capability</th>
+          <th>LiteLLM</th>
+          <th>Portkey</th>
+          <th class="highlight">OneOps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Primary user</td>
+          <td style="color:#A090A0;">Developer</td>
+          <td style="color:#A090A0;">Developer / Platform Eng</td>
+          <td class="highlight" style="font-weight:600;color:#C23B2E;">IT · Finance · Ops · Team leads</td>
+        </tr>
+        <tr>
+          <td class="row-label">API gateway / routing</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td class="highlight"><span class="check-partial">Lightweight proxy</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Team-based model assignment</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-partial">Partial</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Individual spend by employee</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">SaaS seat license tracking</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Key lifecycle & expiry alerts</td>
+          <td><span class="check-partial">Partial</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Budget hard caps per person</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-partial">Team-level only</span></td>
+          <td class="highlight"><span class="check-yes">✓ Person + team</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Enterprise knowledge base</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">HRIS sync (Workday, BambooHR)</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+          <td class="highlight"><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Non-technical UI</td>
+          <td><span class="check-partial">Dev-focused</span></td>
+          <td><span class="check-partial">Dev-focused</span></td>
+          <td class="highlight"><span class="check-yes">✓ Business-first</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">PII guardrails — block / redact before LLM</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-partial">Basic</span></td>
+          <td class="highlight"><span class="check-yes">✓ 20+ PII types</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Team knowledge base + auto-injection</td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+          <td class="highlight"><span class="check-yes">✓ Context savings built-in</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-eyebrow">What teams say</div>
+    <h2 class="section-h2">Trusted by AI teams<br><b>at fast-moving companies.</b></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+        </div>
+        <p class="testi-quote">Finally one place to see that Marketing is burning through Gemini credits and Dev has 3 expired Bedrock keys. We caught a $4,000 overage before it happened.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#C23B2E;">MK</div>
+          <div>
+            <div class="testi-name">Morgan K.</div>
+            <div class="testi-role">CTO, Series B SaaS Company</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+        </div>
+        <p class="testi-quote">When a developer left, we revoked their AI access in 30 seconds from a single screen. Before OneOps that would have been a 2-hour audit across five different provider dashboards.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#7A5C6E;">SR</div>
+          <div>
+            <div class="testi-name">Sarah R.</div>
+            <div class="testi-role">Head of IT Security, 300-person fintech</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="#C23B2E"><polygon points="7,1 8.8,5.3 13.4,5.7 10,8.7 11.1,13.2 7,10.7 2.9,13.2 4,8.7 0.6,5.7 5.2,5.3"/></svg>
+        </div>
+        <p class="testi-quote">Finance asked me which departments were driving our AI costs. I pulled a full breakdown by team, model, and person in 2 minutes. That used to be a week-long spreadsheet exercise.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#3A2E35;">TL</div>
+          <div>
+            <div class="testi-name">Tom L.</div>
+            <div class="testi-role">VP Operations, 500-person enterprise</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section class="section section-alt" id="pricing">
+  <div class="container section-center">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-h2">Simple pricing that<br><b>scales with your team.</b></h2>
+    <p class="section-sub center">All plans include a 14-day free trial. No credit card required.</p>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price"><sup>$</sup>49<span>/month</span></div>
+        <p class="pricing-desc">For small teams getting started with AI governance.</p>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Up to 3 teams
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            10 AI provider keys
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            25 team members
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Basic spend tracking
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Email alerts
+          </div>
+        </div>
+        <a href="#" class="btn-pricing outline">Start free trial</a>
+      </div>
+      <!-- Growth -->
+      <div class="pricing-card featured">
+        <div class="pricing-featured-tag">Most Popular</div>
+        <div class="pricing-tier light">Growth</div>
+        <div class="pricing-price light"><sup>$</sup>199<span>/month</span></div>
+        <p class="pricing-desc light">For growing companies managing AI across multiple departments.</p>
+        <div class="pricing-divider light"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Up to 10 teams
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Unlimited API keys
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            100 team members
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Full analytics + budget alerts
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Slack integration
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Knowledge base
+          </div>
+          <div class="pricing-feature light">
+            <svg class="pf-check light" viewBox="0 0 16 16" fill="none" stroke="#D4857A" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            SSO (Google, Microsoft)
+          </div>
+        </div>
+        <a href="#" class="btn-pricing solid">Start free trial</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price" style="font-size:36px; margin-top:8px;">Custom</div>
+        <p class="pricing-desc">For large organizations with complex compliance needs.</p>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Unlimited teams & members
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            SAML/SCIM SSO
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            SOC 2 Type II + HIPAA
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Private cloud / VPC deploy
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            HRIS sync + finance export
+          </div>
+          <div class="pricing-feature">
+            <svg class="pf-check" viewBox="0 0 16 16" fill="none" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"><polyline points="3,8 6,11 13,4"/></svg>
+            Dedicated success manager
+          </div>
+        </div>
+        <a href="#" class="btn-pricing outline">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta-section">
+  <div class="cta-bg" style="width:600px;height:600px;top:-200px;right:-200px;"></div>
+  <div class="cta-bg" style="width:300px;height:300px;bottom:-100px;left:-100px;"></div>
+  <div class="cta-inner">
+    <h2 class="cta-h2">Stop managing AI access<br><b>in Slack.</b></h2>
+    <p class="cta-sub">OneOps gives your enterprise the visibility, control, and governance layer that your AI stack has been missing — from day one.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-cta-white">
+        Book a demo
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><line x1="3" y1="8" x2="13" y2="8" stroke="#C23B2E" stroke-width="2" stroke-linecap="round"/><polyline points="9,4 13,8 9,12" stroke="#C23B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-cta-outline">Start free trial — no card needed</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">
+          <svg width="28" height="33" viewBox="0 0 80 80" fill="none">
+            <polygon points="40,6 68,22 68,56 40,40" fill="#D4857A" opacity=".7"/>
+            <polygon points="68,56 40,72 12,56 40,40" fill="#9A7A8A" opacity=".7"/>
+            <polygon points="12,56 12,22 40,6 40,40" fill="#C23B2E" opacity=".7"/>
+          </svg>
+          <span style="font-family:'Montserrat',sans-serif; font-size:17px; font-weight:200; color:rgba(240,232,229,0.7); letter-spacing:2px;">ONE<b style="font-weight:700; color:#D4857A;">OPS</b></span>
+        </div>
+        <p class="footer-brand-desc">The enterprise AI operations platform. Manage keys, track spend, control access — one platform for everything your company runs on AI.</p>
+        <div style="margin-top:20px; display:flex; gap:12px;">
+          <div class="footer-badge">SOC 2</div>
+          <div class="footer-badge">GDPR</div>
+          <div class="footer-badge">HIPAA</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <a href="#" class="footer-link">Features</a>
+        <a href="#" class="footer-link">Pricing</a>
+        <a href="#" class="footer-link">Changelog</a>
+        <a href="#" class="footer-link">Docs</a>
+        <a href="#" class="footer-link">Security</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <a href="#" class="footer-link">About OneData</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">Careers</a>
+        <a href="#" class="footer-link">Contact</a>
+        <a href="#" class="footer-link">Partners</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <a href="#" class="footer-link">Privacy policy</a>
+        <a href="#" class="footer-link">Terms of service</a>
+        <a href="#" class="footer-link">Cookie policy</a>
+        <a href="#" class="footer-link">DPA</a>
+        <div class="footer-col-title" style="margin-top:28px;">Connect</div>
+        <a href="#" class="footer-link">Twitter / X</a>
+        <a href="#" class="footer-link">LinkedIn</a>
+        <a href="#" class="footer-link">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 OneData Technologies. All rights reserved. OneOps is a product of OneData. · <span style="color:rgba(240,232,229,0.35);">oneops.pro</span></div>
+      <div class="footer-badges">
+        <div class="footer-badge">Encrypted</div>
+        <div class="footer-badge">Uptime 99.9%</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
